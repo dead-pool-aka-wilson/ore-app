@@ -3,11 +3,11 @@ cargo build --features desktop --target aarch64-apple-darwin --release
 cargo build --features desktop --target x86_64-apple-darwin --release
 
 # Link builds into unified binary
-mkdir -p target/macos
+rm target/release/ore-app
 lipo -create \
   target/x86_64-apple-darwin/release/ore-app \
   target/aarch64-apple-darwin/release/ore-app \
-  -output target/macos/release/ore-app
+  -output target/release/ore-app
 
 # Bundle
 cargo bundle --release --features desktop --format osx
