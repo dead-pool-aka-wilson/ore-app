@@ -1,6 +1,6 @@
 # Build app for apple and intel silicon
-cargo build --features desktop --target aarch64-apple-darwin --release
-cargo build --features desktop --target x86_64-apple-darwin --release
+cargo build --features "desktop bundle" --target aarch64-apple-darwin --release
+cargo build --features "desktop bundle" --target x86_64-apple-darwin --release
 
 # Link builds into unified binary
 rm target/release/ore-app
@@ -10,7 +10,7 @@ lipo -create \
   -output target/release/ore-app
 
 # Bundle
-cargo bundle --release --features desktop --format osx
+cargo bundle --release --features "desktop bundle" --format osx
 
 # Sign
 codesign --force --deep \
