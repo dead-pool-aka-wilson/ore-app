@@ -15,6 +15,7 @@ cargo bundle --release --features "desktop bundle" --format osx
 # Sign
 codesign --force --deep \
   --sign "Developer ID Application: Nicholas Garfield (RP8738PY76)" \
+  --entitlements AppEntitlements.entitlements \
   --timestamp \
   --options runtime target/release/bundle/osx/Ore.app
 
